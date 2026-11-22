@@ -6,10 +6,10 @@
 
   [![Repo Size](https://img.shields.io/github/repo-size/adam01110/overzicht?style=flat-square&labelColor=504945&label=repo%20size&color=3c3836)](https://github.com/adam01110/overzicht)
   <br />
-  [![Nix](https://img.shields.io/badge/Nix-flakes-689d6a?style=flat-square&labelColor=504945&logo=nixos&logoColor=ebdbb2)](https://nixos.wiki/wiki/Flakes)
-  [![Hyprland](https://img.shields.io/badge/Hyprland-supported-458588?style=flat-square&labelColor=504945&logo=hyprland&logoColor=ebdbb2)](https://hypr.land)
-  [![Quickshell](https://img.shields.io/badge/Quickshell-QML-b16286?style=flat-square&labelColor=504945)](https://quickshell.outfoxxed.me/)
-  [![Qt](https://img.shields.io/badge/Qt-6-98971a?style=flat-square&labelColor=504945&logo=qt&logoColor=ebdbb2)](https://www.qt.io/)
+  [![Nix](https://img.shields.io/badge/Nix-flakes-8ec07c?style=flat-square&labelColor=504945&logo=nixos&logoColor=ebdbb2)](https://nixos.wiki/wiki/Flakes)
+  [![Hyprland](https://img.shields.io/badge/Hyprland-supported-83a598?style=flat-square&labelColor=504945&logo=hyprland&logoColor=ebdbb2)](https://hypr.land)
+  [![Quickshell](https://img.shields.io/badge/Quickshell-QML-d3869b?style=flat-square&labelColor=504945)](https://quickshell.outfoxxed.me/)
+  [![Qt](https://img.shields.io/badge/Qt-6-b8bb26?style=flat-square&labelColor=504945&logo=qt&logoColor=ebdbb2)](https://www.qt.io/)
 
   [Overview](#overview) - [Usage](#usage) - [Installation](#installation) - [Configuration](#configuration) - [Development](#development)
 </div>
