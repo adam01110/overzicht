@@ -28,6 +28,7 @@ Scope {
             rows,
             columns,
             count,
+            currentId,
             firstId,
             visualRow: Config.options.overview.orderBottomUp ? rows - normalRow - 1 : normalRow,
             visualColumn: Config.options.overview.orderRightLeft ? columns - normalColumn - 1 : normalColumn
@@ -46,6 +47,32 @@ Scope {
         return workspaceInCell(state, Math.floor(targetIndex / state.columns), targetIndex % state.columns);
     }
 
+    // Tab cycling target. When overview.cycleEmptyWorkspaces is N >= 0, only
+    // workspaces up to the last one with windows plus N empty ones after it
+    // take part; -1 cycles through the whole group. The active workspace does
+    // not count as used, because cycling focuses each target and would
+    // otherwise extend the range by one on every step.
+    function cycleTarget(state, step): int {
+        const emptyWorkspaces = Config.options.overview.cycleEmptyWorkspaces;
+        if (emptyWorkspaces < 0)
+            return workspaceAtLinearOffset(state, step);
+
+        let lastUsedId = state.firstId - 1;
+        for (const window of HyprlandData.windowList) {
+            const workspaceId = window.workspace?.id ?? 0;
+            if (workspaceId > lastUsedId && workspaceId < state.firstId + state.count)
+                lastUsedId = workspaceId;
+        }
+
+        for (let offset = step; Math.abs(offset) < state.count; offset += step) {
+            const targetId = workspaceAtLinearOffset(state, offset);
+            if (targetId <= lastUsedId + emptyWorkspaces)
+                return targetId;
+        }
+
+        return state.currentId;
+    }
+
     function focusWorkspace(workspaceId): void {
         Hyprland.dispatch(`hl.dsp.focus({workspace = '${workspaceId}'})`);
     }
@@ -56,9 +83,13 @@ Scope {
         const tabBackward = event.key === Qt.Key_Backtab || (event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier));
         let targetId = 0;
 
-        if (event.key === Qt.Key_Left || event.key === Qt.Key_H || tabBackward) {
+        if (tabBackward) {
+            targetId = cycleTarget(state, -1);
+        } else if (tabForward) {
+            targetId = cycleTarget(state, 1);
+        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_H) {
             targetId = workspaceAtLinearOffset(state, -1);
-        } else if (event.key === Qt.Key_Right || event.key === Qt.Key_L || tabForward) {
+        } else if (event.key === Qt.Key_Right || event.key === Qt.Key_L) {
             targetId = workspaceAtLinearOffset(state, 1);
         } else if (event.key === Qt.Key_Up || event.key === Qt.Key_K) {
             targetId = workspaceInCell(state, (state.visualRow - 1 + state.rows) % state.rows, state.visualColumn);
@@ -86,7 +117,7 @@ Scope {
         }
 
         const monitorId = Hyprland.focusedMonitor?.id ?? 0;
-        focusWorkspace(workspaceAtLinearOffset(workspaceNavigationState(monitorId), step));
+        focusWorkspace(cycleTarget(workspaceNavigationState(monitorId), step));
     }
 
     Variants {

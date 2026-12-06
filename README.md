@@ -177,6 +177,7 @@ Useful settings:
 - `overview.rows` and `overview.columns` set the workspace grid shape.
 - `overview.hideEmptyRows` keeps the grid compact when a row has no windows.
 - `overview.closeOnFocusLoss` closes the overlay after outside clicks or focus loss.
+- `overview.cycleEmptyWorkspaces` limits `Tab` and IPC cycling to the last workspace with windows plus that many empty ones; `-1` (default) cycles every workspace in the group.
 - `overview.workspaceMap` lets different monitors start at different workspace offsets.
 - `overview.romanNumerals` renders the workspace index labels as roman numerals.
 - `overview.previewMode` can be `live` or event-driven values like `event` / `snapshot`.

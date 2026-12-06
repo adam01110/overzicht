@@ -103,6 +103,7 @@ Singleton {
             property bool enable: root.optionValue(["overview", "enable"], true)
             property bool hideEmptyRows: root.optionValue(["overview", "hideEmptyRows"], false)
             property bool closeOnFocusLoss: root.optionValue(["overview", "closeOnFocusLoss"], true)
+            property int cycleEmptyWorkspaces: root.optionValue(["overview", "cycleEmptyWorkspaces"], -1)
             property bool useWorkspaceMap: root.optionValue(["overview", "useWorkspaceMap"], false)
             property var workspaceMap: root.optionValue(["overview", "workspaceMap"], [])
             property bool orderRightLeft: root.optionValue(["overview", "orderRightLeft"], false)

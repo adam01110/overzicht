@@ -67,6 +67,8 @@ Path: `~/.config/overzicht/settings.json`
     "hideEmptyRows": false,
     // Closes the overview when clicking outside it or when the focus grab is cleared.
     "closeOnFocusLoss": true,
+    // Limits Tab cycling to the last workspace with windows plus this many empty ones; -1 cycles every workspace.
+    "cycleEmptyWorkspaces": -1,
     // Enables per-monitor workspace offsets from workspaceMap when grouping workspaces.
     "useWorkspaceMap": false,
     // Monitor-id keyed workspace start offsets used when useWorkspaceMap is enabled.
