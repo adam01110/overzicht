@@ -22,17 +22,27 @@ Singleton {
         return current === undefined || current === null ? fallback : current;
     }
 
-    function parseSettingsData() {
+    // A parse error keeps the last good settings, so a half-written file seen
+    // by the watcher mid-save does not briefly reset everything to defaults.
+    function loadSettingsData(): void {
+        const content = settingsFile.text();
+
+        if (!content || content.trim().length === 0) {
+            root.settingsData = {};
+            return;
+        }
+
         try {
-            const content = settingsFile.text();
+            const parsed = JSON.parse(content);
 
-            if (!content || content.trim().length === 0)
-                return ({});
+            if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+                console.warn("Overview settings json must contain an object; keeping previous settings");
+                return;
+            }
 
-            return JSON.parse(content);
+            root.settingsData = parsed;
         } catch (error) {
-            console.warn(`Failed to parse overview settings json: ${error}`);
-            return ({});
+            console.warn(`Failed to parse overview settings json; keeping previous settings: ${error}`);
         }
     }
 
@@ -45,14 +55,14 @@ Singleton {
         blockLoading: true
         watchChanges: true
         onLoadedChanged: if (loaded)
-            root.settingsData = root.parseSettingsData()
+            root.loadSettingsData()
         onFileChanged: {
             reload();
-            root.settingsData = root.parseSettingsData();
+            root.loadSettingsData();
         }
     }
 
-    Component.onCompleted: settingsData = parseSettingsData()
+    Component.onCompleted: loadSettingsData()
 
     property QtObject options: QtObject {
         property QtObject appearance: QtObject {
