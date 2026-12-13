@@ -1,0 +1,38 @@
+[shorturls]
+outfoxxed = "git+https://git.outfoxxed.me/{path}"
+
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[omit_inputs]
+names = ["flake-compat"]
+
+[tack]
+recomposable = true
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+group = "core"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+group = "core"
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+group = "core"
+
+[inputs.quickshell]
+url = "outfoxxed:outfoxxed/quickshell"
+tag = "v{version}"
+group = "runtime"
+
+[inputs.quickshell.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+group = "dev"
