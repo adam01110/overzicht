@@ -7,6 +7,9 @@
     treefmt = {
       projectRootFile = "flake.nix";
 
+      # Tack owns its generated resolver and lock file.
+      settings.global.excludes = [".tack/default.nix" ".tack/pins.lock.json"];
+
       programs = {
         # keep-sorted start
         alejandra.enable = true;
