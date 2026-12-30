@@ -21,6 +21,11 @@
 
         rumdl-format.enable = true;
 
+        yamlfmt = {
+          enable = true;
+          settings.formatter.include_document_start = true;
+        };
+
         keep-sorted.enable = true;
       };
     };
