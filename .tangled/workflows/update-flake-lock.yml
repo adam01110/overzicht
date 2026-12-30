@@ -1,10 +1,7 @@
 when:
   - event: ["manual"]
-engine: "nixery"
-dependencies:
-  nixpkgs/nixpkgs-unstable:
-    - git
-    - nix
+engine: "microvm"
+image: "nixos"
 steps:
   - name: "Update flake.lock"
     command: |
