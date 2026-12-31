@@ -1,0 +1,19 @@
+---
+when:
+  - event: ["schedule"]
+    schedule:
+      - cron: "35 8 * * 5"
+        timezone: "Europe/Amsterdam"
+  - event: ["manual"]
+engine: "microvm"
+image: "nixos"
+dependencies:
+  - "unstable#tangled-tg"
+steps:
+  - name: "Open a pull request"
+    command: |
+      set -euo pipefail
+      git config user.name "spindle"
+      git config user.email "spindle@zezura.xyz"
+      # Not a dependency, because spindle would keep reusing the first version.
+      nix run "git+https://tangled.org/adam0.dev/nur#propose-pin-update"
