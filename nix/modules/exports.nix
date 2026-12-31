@@ -7,8 +7,8 @@
     };
 
     # keep-sorted start
-    homeModules.default = import ../modules/home-module.nix;
-    nixosModules.default = import ../modules/nixos-module.nix;
+    homeModules.default = import ../home-module.nix;
+    nixosModules.default = import ../nixos-module.nix;
     # keep-sorted end
   };
 

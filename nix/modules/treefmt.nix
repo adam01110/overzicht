@@ -21,6 +21,8 @@
 
         rumdl-format.enable = true;
 
+        yamllint.enable = true;
+
         yamlfmt = {
           enable = true;
           settings.formatter.include_document_start = true;
